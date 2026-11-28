@@ -1,0 +1,29 @@
+classDiagram
+    class Cidade {
+        <<enumeration>>
+    }
+    class Rota {
+        +getCodigo() String
+        +getOrigem() Cidade
+        +getDestino() Cidade
+    }
+    class Voo {
+        +getCodigo() String
+        +getPrecoBase() double
+        +podeSerSeguidoPor(proximo: Voo) boolean
+        +ocuparAssento() void
+    }
+    class Bilhete {
+        +calcularPrecoFinal() double
+        +adicionarVoo(voo: Voo) boolean
+    }
+    class Cliente {
+        +comprarBilhete(bilhete: Bilhete) void
+        +calcularTotalGasto() double
+        +gerarRelatorio() String
+    }
+    Rota --> Cidade
+    Voo --> Rota
+    Bilhete o-- Voo
+    Bilhete --> Cliente
+    Cliente o-- Bilhete

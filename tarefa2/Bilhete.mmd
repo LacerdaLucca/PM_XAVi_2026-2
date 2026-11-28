@@ -1,0 +1,40 @@
+classDiagram
+    class Bilhete {
+        -int proximoId$
+        -double PERC_MAIS_CARO = 0.60$
+        -double PERC_SEGUNDO_MAIS_CARO = 0.40$
+        -double PERC_ADICIONAIS = 0.10$
+        -String idBilhete
+        -List~Voo~ voos
+        -Cliente cliente
+        -LocalDate dataEmissao
+        +Bilhete(cliente: Cliente, primeiroVoo: Voo)
+        +adicionarVoo(voo: Voo) boolean
+        +calcularPrecoFinal() double
+        +getOrigemInicial() Cidade
+        +getDestinoFinal() Cidade
+        +getQuantidadeVoos() int
+        +getVoos() List~Voo~
+        +getCliente() Cliente
+        +getIdBilhete() String
+        +getDataEmissao() LocalDate
+        -validarSequenciaVoo(novoVoo: Voo) boolean
+        -origemCompativel(novoVoo: Voo) boolean
+        -dataCompativel(novoVoo: Voo) boolean
+        +toString() String
+    }
+    class Voo {
+        +getOrigem() Cidade
+        +getDestino() Cidade
+        +getData() LocalDate
+        +getPrecoBase() double
+    }
+    class Cliente {
+        +getNome() String
+    }
+    class Cidade {
+        <<enumeration>>
+    }
+    Bilhete "*" --> "1" Cliente : comprado por
+    Bilhete "1" o-- "1..*" Voo : voos
+    Bilhete ..> Cidade : origem inicial / destino final

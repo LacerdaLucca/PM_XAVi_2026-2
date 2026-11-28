@@ -1,0 +1,16 @@
+classDiagram
+    class Rota {
+        -Cidade origem
+        -Cidade destino
+        +Rota(origem: Cidade, destino: Cidade)
+        +getOrigem() Cidade
+        +getDestino() Cidade
+        +getCodigo() String
+        +liga(origem: Cidade, destino: Cidade) boolean
+        +toString() String
+    }
+    class Cidade {
+        <<enumeration>>
+    }
+    Rota --> Cidade : origem
+    Rota --> Cidade : destino

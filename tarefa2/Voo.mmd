@@ -1,0 +1,31 @@
+classDiagram
+    class Voo {
+        +CAPACIDADE int = 150$
+        -PREFIXO String = "XAV"$
+        -MAX_DIAS_ENTRE_CONEXOES long = 1$
+        -FORMATO_DATA DateTimeFormatter$
+        -Rota rota
+        -LocalDate data
+        -double precoBase
+        -int assentosOcupados
+        +Voo(rota: Rota, data: LocalDate, precoBase: double)
+        +getCodigo() String
+        +getRota() Rota
+        +getOrigem() Cidade
+        +getDestino() Cidade
+        +getData() LocalDate
+        +getPrecoBase() double
+        +getAssentosOcupados() int
+        +vagasDisponiveis() int
+        +temVaga() boolean
+        +ocuparAssento() void
+        +podeSerSeguidoPor(proximo: Voo) boolean
+        +mesmoVooEData(outro: Voo) boolean
+        +toString() String
+    }
+    class Rota
+    class Cidade {
+        <<enumeration>>
+    }
+    Voo --> Rota
+    Voo ..> Cidade : origem / destino

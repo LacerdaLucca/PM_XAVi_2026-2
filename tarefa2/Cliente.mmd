@@ -1,0 +1,17 @@
+classDiagram
+    class Cliente {
+        -String nome
+        -String sobrenome
+        -int numeroRegistro
+        -List~Bilhete~ bilhetes
+        +Cliente(nome: String, sobrenome: String, numeroRegistro: int)
+        +comprarBilhete(bilhete: Bilhete) void
+        +calcularTotalGasto() double
+        +gerarRelatorio() String
+        +getNome() String
+        +getSobrenome() String
+        +getNumeroRegistro() int
+        +toString() String
+    }
+    class Bilhete
+    Cliente "1" o-- "*" Bilhete : bilhetes
